@@ -50,7 +50,7 @@ export const IndicatorCard = ({ label, value, icon, caption, gauge, linkLabel, a
           <span className="block h-full rounded-full bg-[var(--mairie-action-background)]" style={{ width: `${percent}%` }} />
         </span>
       ) : null}
-      <span className="mt-auto inline-flex items-center gap-1 pt-1.5 text-[13px] font-medium text-[var(--mairie-accent)]">
+      <span className="mt-auto inline-flex items-center gap-1 pt-1.5 text-sm font-medium text-[var(--mairie-accent)]" data-indicator-link>
         {linkLabel}
         <Icon icon={ArrowRight} size="xs" />
       </span>

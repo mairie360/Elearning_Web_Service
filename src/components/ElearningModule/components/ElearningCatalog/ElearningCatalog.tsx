@@ -227,6 +227,8 @@ export const ElearningCatalog = ({
           />
         )}
 
+        {/* MAIR-1257 (29/11 pass): title, filter bar and tiles 16 px apart, like the artifact. */}
+        <div className="flex flex-col gap-4" data-catalogue-block>
         <SectionTitle as="h2">Catalogue de la commune</SectionTitle>
 
         <CatalogFilters
@@ -247,7 +249,7 @@ export const ElearningCatalog = ({
           onRequirementChange={setRequirement}
         />
 
-        <div className="grid items-stretch gap-6 md:grid-cols-2 xl:grid-cols-3">
+        <div className="grid items-stretch gap-4 md:grid-cols-2 xl:grid-cols-3">
           {filteredCourses.map((course) => (
             <ManagedCourseCard
               key={course.id}
@@ -264,6 +266,7 @@ export const ElearningCatalog = ({
         {filteredCourses.length === 0 ? (
           <CatalogEmptyState label={filtered ? 'Aucune formation ne correspond à votre recherche.' : emptyLabel} onResetFilters={filtered ? resetFilters : undefined} />
         ) : null}
+        </div>
 
       {selectedCourse && selectedCourseDetails ? (
         <SelectedCourseDetails

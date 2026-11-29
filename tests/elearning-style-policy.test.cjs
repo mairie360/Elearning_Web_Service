@@ -51,7 +51,7 @@ test('MAIR-1257 every lib Card of the module pads its content', () => {
     const text = readFileSync(file, 'utf8');
     for (const match of text.matchAll(/<Card\b[^>]*>(?=([\s\S]{0,200}))/g)) {
       cards += 1;
-      const padded = /className="[^"]*\bp-\d/.test(match[0].split('>')[0]) || /^\s*<div className="[^"]*\bpx-\d[^"]*\bpb-\d/.test(match[1]);
+      const padded = /className="[^"]*\bp-(?:\d|\[\d+px\])/.test(match[0].split('>')[0]) || /^\s*<div className="[^"]*\bpx-\d[^"]*\bpb-\d/.test(match[1]);
       assert.ok(padded, `${file}: a Card without inner padding`);
     }
   }

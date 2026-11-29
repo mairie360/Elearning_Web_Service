@@ -1478,3 +1478,17 @@ test('MAIR-1230 opening a course result shows its details, an unknown course id 
   assert.match(view.text(), /Cette formation n’est plus disponible/);
   assert.deepEqual(operations(), ['GET /elearning/catalog', 'GET /elearning/catalog'], 'one catalogue read per page load, no request loop');
 });
+
+test('MAIR-1257 (29/11 pass) tiles, « Mon suivi » links and catalogue spacing follow the artifact', async () => {
+  const html = await renderLoadedCatalog();
+  const at = html.indexOf('data-course-tile');
+  const tile = html.slice(html.lastIndexOf('<section', at), html.indexOf('</section>', at));
+  assert.match(tile, /class="[^"]*p-\[18px\][^"]*" style="border-radius:12px"/);
+  assert.match(tile, /<h3 class="[^"]*text-lg font-semibold leading-7/);
+  assert.match(tile, /style="width:14px;height:14px"/);
+  assert.match(tile, /style="height:24px;[^"]*"[^>]*>(?:Obligatoire|Facultative)</);
+  assert.doesNotMatch(tile, /size-1\.5 rounded-full bg-current"><\/span>(?:Obligatoire|Facultative)/);
+  assert.match(html, /class="mt-auto inline-flex items-center gap-1 pt-1\.5 text-sm font-medium[^"]*" data-indicator-link="true">Voir mes formations en cours/);
+  assert.match(html, /<div class="flex flex-col gap-4" data-catalogue-block="true"><h2[^>]*>Catalogue de la commune/);
+  assert.match(html, /class="grid items-stretch gap-4 md:grid-cols-2 xl:grid-cols-3"/);
+});
