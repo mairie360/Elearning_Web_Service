@@ -31,3 +31,11 @@ test('MAIR-1257 the runtime image upgrades libpam past CVE-2025-6020', () => {
   }
   assert.match(stage, /dpkg-query -W -f='\$\{Version\}' libpam-modules\)" ge '1\.5\.2-6\+deb12u3'/);
 });
+
+// MAIR-1257: the release-dev Trivy gate refused the image for libzstd1 1.5.4+dfsg2-5 (CVE-2026-124851, HIGH,
+// fixed in 1.5.4+dfsg2-5+deb12u1), still shipped by the node bookworm-slim base.
+test('MAIR-1257 the runtime image upgrades libzstd1 past CVE-2026-124851', () => {
+  const stage = runtimeBase();
+  assert.match(stage, /apt-get -o Acquire::Retries=0 install -y --no-install-recommends [^]*?\blibzstd1\b[^]*?\n\s*&&/);
+  assert.match(stage, /dpkg-query -W -f='\$\{Version\}' libzstd1\)" ge '1\.5\.4\+dfsg2-5\+deb12u1'/);
+});
